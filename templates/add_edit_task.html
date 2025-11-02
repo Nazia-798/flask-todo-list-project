@@ -1,0 +1,36 @@
+
+
+
+
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <div class="col-md-8">
+    <h3>{{ action }} Task</h3>
+    <form method="POST">
+      {{ form.hidden_tag() }}
+      <div class="mb-3">
+        {{ form.title.label }} {{ form.title(class="form-control") }}
+      </div>
+      <div class="mb-3">
+        {{ form.description.label }} {{ form.description(class="form-control", rows=4) }}
+      </div>
+      <div class="mb-3">
+        {{ form.due_date.label }} {{ form.due_date(class="form-control") }}
+        <small class="form-text text-muted">Example: 2025-11-02 18:30</small>
+      </div>
+      <div class="mb-3">
+        {{ form.priority.label }} {{ form.priority(class="form-select") }}
+      </div>
+      <div class="mb-3">
+        {{ form.category.label }} {{ form.category(class="form-control") }}
+      </div>
+      <div class="mb-3 form-check">
+        {{ form.is_completed(class="form-check-input") }} {{ form.is_completed.label(class="form-check-label") }}
+      </div>
+      <button class="btn btn-primary">{{ action }}</button>
+      <a class="btn btn-secondary" href="{{ url_for('dashboard') }}">Cancel</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

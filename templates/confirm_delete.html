@@ -1,0 +1,10 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h4>Delete task</h4>
+<p>Are you sure you want to delete "<strong>{{ task.title }}</strong>"?</p>
+<form method="POST">
+  <button class="btn btn-danger">Yes, delete</button>
+  <a class="btn btn-secondary" href="{{ url_for('dashboard') }}">Cancel</a>
+</form>
+{% endblock %}
